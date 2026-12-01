@@ -1,5 +1,5 @@
 # Ex.03 Design a Website for Server Side Processing
-## Date:
+## Date:01-12-2026
 
 ## AIM:
 To create a web page to calculate Churn Rate using server-side scripts.
@@ -42,13 +42,82 @@ Render the result to the HTML template.
 Publish the website in Localhost.
 
 ## PROGRAM:
+```
+math.html 
+<html>
+    <head>
+        <title>Customer Churn</title>
+    </head>
 
+    <body>
+
+        <h1>M Vishal (26004736)</h1>
+        <h2>Customer Loss Rate Calculator</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Lost Customers:</label>
+            <input type="number"
+                   value="{{ LostCus }}"
+                   name="LostCust">
+
+            <br><br>
+
+            <label>Number of Starting Customers:</label>
+            <input type="number"
+                   value="{{ StartCus }}"
+                   name="StartCust">
+
+            <br><br>
+
+            <button type="submit">Calculate Churn</button>
+
+            <br><br>
+
+            <label>Calculated Churn Rate:</label>
+            <input type="number" value="{{ Churn }}">
+
+        </form>
+
+    </body>
+</html>
+
+views.py
+from django.shortcuts import render
+
+def churncalculator(request):
+    LostCus=float(request.POST.get('LostCust', '0') or '0')
+    StartCus=float(request.POST.get('StartCust', '0') or '0')
+
+    Churn = (LostCus/StartCus)*100 if request.method == 'POST'  else 0
+
+    print("Lost Customers =", LostCus)
+    print("Starting Customers =", StartCus)
+    print("Churn Percentage =", Churn)
+
+    return render(
+        request,
+        'Mathapp/math.html',
+        {'LostCus': LostCus,'StartCus': StartCus,'Churn': Churn}
+    )
+
+urls.py
+from django.contrib import admin
+from django.urls import path
+from Mathapp import views
+
+urlpatterns = [
+    path('', views.churncalculator, name='churncalculator'),
+]
+
+```
 
 ## OUTPUT - SERVER SIDE:
-
+![alt text](image-1.png)
 
 ## OUTPUT - WEBPAGE:
-
+![alt text](image.png)
 
 ## RESULT:
 The the web page to calculate Churn Rate using server-side scripts is created successfully.

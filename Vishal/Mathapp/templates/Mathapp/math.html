@@ -1,0 +1,38 @@
+<html>
+    <head>
+        <title>Customer Churn</title>
+    </head>
+
+    <body>
+
+        <h1>M Vishal (26004736)</h1>
+        <h2>Customer Loss Rate Calculator</h2>
+
+        <form method="POST">
+            {% csrf_token %}
+
+            <label>Lost Customers:</label>
+            <input type="number"
+                   value="{{ LostCus }}"
+                   name="LostCust">
+
+            <br><br>
+
+            <label>Number of Starting Customers:</label>
+            <input type="number"
+                   value="{{ StartCus }}"
+                   name="StartCust">
+
+            <br><br>
+
+            <button type="submit">Calculate Churn</button>
+
+            <br><br>
+
+            <label>Calculated Churn Rate:</label>
+            <input type="number" value="{{ Churn }}">
+
+        </form>
+
+    </body>
+</html>
